@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BBCA Stock Price Candle Stick</title>
+<meta name="description" content="BBCA stock price candlestick chart built from Google Finance data in Google Sheets and published on Tableau Public.">
+<link rel="canonical" href="https://i-adharul.github.io/bbca.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="BBCA Stock Price Candle Stick">
+<meta property="og:description" content="BBCA stock price candlestick chart built from Google Finance data in Google Sheets and published on Tableau Public.">
+<meta property="og:url" content="https://i-adharul.github.io/bbca.html">
+<meta property="og:image" content="https://i-adharul.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+<script src="assets/tailwind-config.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="bg-surface-container-lowest font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col">
+<header class="sticky top-0 z-40 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+<div class="h-16 max-w-[1200px] mx-auto px-gutter flex items-center justify-between gap-4">
+<a href="./" class="font-headline-sm text-headline-sm text-on-surface hover:text-primary truncate">Adharul Imron<span class="hidden sm:inline font-normal text-tertiary"> · Data analytics case studies</span></a>
+<nav class="flex items-center gap-4 sm:gap-6"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" href="./#work">Case studies</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" href="./#skills">Skills</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" href="./#contact">Contact</a></nav>
+</div>
+</header>
+<main class="flex-1">
+<article class="max-w-[1200px] w-full mx-auto px-gutter py-10 md:py-14">
+<a href="./#work" class="inline-flex items-center gap-1.5 font-body-sm text-body-sm text-tertiary hover:text-primary">← Case studies</a>
+<h1 class="mt-8 max-w-3xl font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">BBCA Stock Price Candle Stick</h1>
+<div class="mt-5 flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded bg-surface-container text-tertiary font-label-code text-label-code">Google Finance</span><span class="px-2.5 py-1 rounded bg-surface-container text-tertiary font-label-code text-label-code">Google Sheets</span></div>
+<div class="prose case-prose max-w-none mt-10">
+<figure class="not-prose my-8 bg-surface-container-low rounded-xl p-3"><div class="overflow-hidden rounded-lg bg-white"><img src="images/bbca/bbca-stock-price.png" alt="Candlestick chart of the BBCA stock price by day, with up days in green and down days in red, and date level and date selector filters" class="mx-auto h-auto max-w-full" loading="eager" decoding="async"></div></figure>
+<p>This project uses data from Google Finance which is generated in Google Sheets. Here is the code I use.</p>
+<pre><code class="language-text">=GOOGLEFINANCE(&quot;IDX:BBCA&quot;, &quot;all&quot;, DATE(2017,1,1), TODAY(), &quot;DAILY&quot;)
+</code></pre>
+<p>In the chart displayed with candlesticks, you can see the movement of BBCA&#8217;s stock price per day, starting from the open price, close price, highest price, lowest price, and candle status (up or down). You can also customize the appearance by setting date filters and date levels.</p>
+<p>To view and use graphic filters, visit <a href="https://public.tableau.com/app/profile/adharul.imron/viz/BBCAStockPrice/Candlestick" target="_blank" rel="noopener noreferrer">my public table here</a>.</p>
+</div>
+<a href="ecommerceu_segmentation.html" class="mt-16 block rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md p-6 md:p-8 transition-all">
+<span class="font-label-code text-label-code text-primary uppercase font-semibold">Next case study</span>
+<span class="mt-2 block font-headline-md text-headline-md text-on-surface">E-commerceU Marketing Strategy Based On Customer Segmentation →</span>
+<span class="mt-2 block max-w-prose font-body-sm text-body-sm text-tertiary">Currently the marketing strategy used by E-commerceU Company does not target a specific market or different approaches for different market segments. Therefore, E-commerceU requires recommendation support for the development of segmented marketing strategies using Customer Segmentation Analysis.</span>
+</a>
+</article>
+</main>
+<footer class="w-full bg-surface-container-low mt-auto">
+<div class="max-w-[1200px] mx-auto px-gutter py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">© 2026 Adharul Imron</span>
+<div class="flex flex-wrap justify-center gap-x-5 gap-y-2 font-body-sm text-body-sm"><a class="text-tertiary hover:text-primary" href="https://www.adharul.my.id" target="_blank" rel="noopener noreferrer">adharul.my.id</a><a class="text-tertiary hover:text-primary" href="https://github.com/i-adharul" target="_blank" rel="noopener noreferrer">github.com/i-adharul</a><a class="text-tertiary hover:text-primary" href="https://www.linkedin.com/in/adharul-imron" target="_blank" rel="noopener noreferrer">linkedin.com/in/adharul-imron</a></div>
+</div>
+</footer>
+</body>
+</html>
