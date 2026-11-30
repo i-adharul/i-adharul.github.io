@@ -1,0 +1,12 @@
+/* Case-study text, on top of the Tailwind typography plugin. */
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+.case-prose { color: #141b2b; }
+.case-prose :where(p, ul, ol, h2, h3, h4):not(.not-prose *) { max-width: 70ch; }
+.case-prose h2 { margin-top: 4rem; margin-bottom: 1rem; scroll-margin-top: 5rem; font-size: 1.5rem; line-height: 1.3; font-weight: 600; letter-spacing: -0.02em; }
+.case-prose h2:first-child { margin-top: 0; }
+.case-prose h3 { scroll-margin-top: 5rem; }
+.case-prose a { color: #422ec2; font-weight: 500; text-underline-offset: 3px; }
+.case-prose a[target="_blank"]::after { content: " ↗"; }
+.case-prose pre { max-width: 100%; margin: 1rem 0 1.5rem; overflow-x: auto; background: #f1f3ff; color: #141b2b; border-radius: 0.5rem; padding: 1rem; font-size: 0.8125rem; line-height: 1.6; }
+.case-prose pre code { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.case-prose code::before, .case-prose code::after { content: none; }

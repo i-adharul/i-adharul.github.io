@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Assignment</title>
+<meta name="description" content="RevoU SQL assignment in BigQuery: San Francisco Ford GoBike Share (Tasks 1-6) and Hacker News retention cohorts (Task 7).">
+<link rel="canonical" href="https://i-adharul.github.io/sql_assignment.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="SQL Assignment">
+<meta property="og:description" content="RevoU SQL assignment in BigQuery: San Francisco Ford GoBike Share (Tasks 1-6) and Hacker News retention cohorts (Task 7).">
+<meta property="og:url" content="https://i-adharul.github.io/sql_assignment.html">
+<meta property="og:image" content="https://i-adharul.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+<script src="assets/tailwind-config.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="bg-surface-container-lowest font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col">
+<header class="sticky top-0 z-40 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+<div class="h-16 max-w-[1200px] mx-auto px-gutter flex items-center justify-between gap-4">
+<a href="./" class="font-headline-sm text-headline-sm text-on-surface hover:text-primary truncate">Adharul Imron<span class="hidden sm:inline font-normal text-tertiary"> · Data analytics case studies</span></a>
+<nav class="flex items-center gap-4 sm:gap-6"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" href="./#work">Case studies</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" href="./#skills">Skills</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" href="./#contact">Contact</a></nav>
+</div>
+</header>
+<main class="flex-1">
+<article class="max-w-[1200px] w-full mx-auto px-gutter py-10 md:py-14">
+<a href="./#work" class="inline-flex items-center gap-1.5 font-body-sm text-body-sm text-tertiary hover:text-primary">← Case studies</a>
+<h1 class="mt-8 max-w-3xl font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">RevoU SQL Assignment</h1>
+<div class="mt-5 flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded bg-surface-container text-tertiary font-label-code text-label-code">SQL</span></div>
+<div class="prose case-prose max-w-none mt-10">
+<p>This project is the application of skills that have been learned in a course. We were given datasets and instructions to follow. And here are the results:</p>
+<h2 id="intermediate-projects">Intermediate projects</h2>
+<figure class="not-prose my-8 bg-surface-container-low rounded-xl p-3"><div class="overflow-hidden rounded-lg bg-white"><img src="images/sql/skills-intermediate.png" alt="Table of skill sets and skills: Basic SQL, Formatting and Cleaning in SQL, SQL Joins, CTE &amp; Window Function" class="mx-auto h-auto max-w-full" loading="lazy" decoding="async"></div></figure>
+<p><strong>Dataset overview:</strong></p>
+<p>For Task 1 - 6: <a href="https://console.cloud.google.com/marketplace/product/san-francisco-public-data/sf-bike-share" target="_blank" rel="noopener noreferrer">San Francisco Ford GoBike Share</a></p>
+<p>San Francisco Ford GoBike, managed by Motivate, provides the Bay Area’s bike share system. Bike share is a convenient, healthy, affordable, and fun form of transportation. It involves a fleet of specially designed bikes that are locked into a network of docking stations. Bikes can be unlocked from one station and returned to any other station in the system. People use bike share to commute to work or school, run errands, get to appointments, and more. The dataset contains trip data from 2013-2018, including start time, end time, start station, end station, and latitude/longitude for each station.</p>
+<p><strong>SQL code:</strong></p>
+<p>For Task 1 - 5: <a href="https://console.cloud.google.com/bigquery?sq=966972131473:d9531c927f3b43b6955a2dbe81691aee" target="_blank" rel="noopener noreferrer">see the code here</a>.</p>
+<p><strong>Task:</strong></p>
+<h3 id="task-1">Task 1</h3>
+<p>Create a query to get the average amount of duration (in minutes) per month. Please use the start date from 2014 - 2017.</p>
+<p><strong>Expected output:</strong> month, average (in minute)</p>
+<p><strong>Code:</strong></p>
+<pre><code class="language-sql">SELECT
+  DATE_TRUNC(date(start_date), MONTH) AS months,
+  ROUND(AVG(duration_sec/60), 2) AS avg_duration_in_minutes
+FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_trips`
+WHERE EXTRACT(YEAR FROM start_date) BETWEEN 2014 AND 2017
+GROUP BY months
+ORDER BY months ASC;
+</code></pre>
+<p><strong>Result:</strong> (Top 5 data)</p>
+<figure class="not-prose my-8 bg-surface-container-low rounded-xl p-3"><div class="overflow-hidden rounded-lg bg-white"><img src="images/sql/task1.png" alt="BigQuery result table with columns months and avg_duration_in_minutes, five rows" class="mx-auto h-auto max-w-full" loading="lazy" decoding="async"></div></figure>
+<h3 id="task-2">Task 2</h3>
+<p>Create a query to get total trips and total number of unique bikes grouped by region name. Please use the start date from 2014 - 2017.</p>
+<p><strong>Expected output:</strong> region name, total trips, total bikes</p>
+<p><strong>Code:</strong></p>
+<pre><code class="language-sql">SELECT
+  br.name AS region_name,
+  COUNT(bt.trip_id) AS total_trips,
+  COUNT(DISTINCT bt.bike_number) AS total_bikes
+FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_trips` bt
+LEFT JOIN `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info` si
+  ON bt.start_station_id = si.station_id
+LEFT JOIN `bigquery-public-data.san_francisco_bikeshare.bikeshare_regions` br
+  ON si.region_id = br.region_id
+WHERE
+  EXTRACT(YEAR FROM bt.start_date) BETWEEN 2014 AND 2017
+GROUP BY
+  region_name
+ORDER BY
+  region_name ASC;
+</code></pre>
+<p><strong>Result:</strong></p>
+<figure class="not-prose my-8 bg-surface-container-low rounded-xl p-3"><div class="overflow-hidden rounded-lg bg-white"><img src="images/sql/task2.png" alt="BigQuery result table with columns region_name, total_trips and total_bikes" class="mx-auto h-auto max-w-full" loading="lazy" decoding="async"></div></figure>
+<h3 id="task-3">Task 3</h3>
+<p>Find the youngest and oldest age of the members, for each gender. Assume this year is 2022.</p>
+<p><strong>Expected output:</strong> gender, youngest age, oldest age</p>
+<p><strong>Code:</strong></p>
+<pre><code class="language-sql">WITH member_gender_age AS (
+  SELECT
+    member_gender,
+    2022-member_birth_year AS age
+  FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_trips`
+  WHERE member_birth_year IS NOT NULL)
+SELECT
+  member_gender,
+  MIN(age) AS youngest_age,
+  MAX(age) AS oldest_age
+FROM member_gender_age
+GROUP BY member_gender;
+</code></pre>
+<p><strong>Result:</strong></p>
+<figure class="not-prose my-8 bg-surface-container-low rounded-xl p-3"><div class="overflow-hidden rounded-lg bg-white"><img src="images/sql/task3.png" alt="BigQuery result table with columns member_gender, youngest_age and oldest_age" class="mx-auto h-auto max-w-full" loading="lazy" decoding="async"></div></figure>
+<h3 id="task-4">Task 4</h3>
+<p>Get the latest departure trip in each region with detail below</p>
+<p><strong>Expected output:</strong> trip_id, duration_sec, start_date, start_station_name, member_gender, region_name</p>
+<p><strong>Code:</strong></p>
+<pre><code class="language-sql">WITH bikeshare_data AS(
+  SELECT
+    bt.trip_id AS trip_id,
+    bt.start_date AS start_date,
+    bt.start_station_name AS start_station_name,
+    bt.duration_sec AS duration_sec,
+    bt.member_gender AS member_gender,
+    si.station_id AS station_id,
+    br.name AS region_name,
+    DENSE_RANK() OVER(PARTITION BY br.name ORDER BY start_date DESC) AS `rank`
+  FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_trips` bt
+  LEFT JOIN `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info` si
+    ON bt.start_station_id = si.station_id
+  LEFT JOIN `bigquery-public-data.san_francisco_bikeshare.bikeshare_regions` br
+    ON si.region_id = br.region_id
+  WHERE EXTRACT(YEAR FROM bt.start_date) BETWEEN 2014 AND 2017
+  ORDER BY rank ASC)
+SELECT
+  region_name,
+  trip_id,
+  start_date,
+  start_station_name,
+  duration_sec,
+  member_gender
+FROM bikeshare_data
+WHERE region_name IS NOT NULL AND `rank` = 1;
+</code></pre>
+<p><strong>Result:</strong></p>
+<figure class="not-prose my-8 bg-surface-container-low rounded-xl p-3"><div class="overflow-hidden rounded-lg bg-white"><img src="images/sql/task4.png" alt="BigQuery result table with columns region_name, trip_id, start_date, start_station_name, duration_sec and member_gender, one row per region" class="mx-auto h-auto max-w-full" loading="lazy" decoding="async"></div></figure>
+<h3 id="task-5">Task 5</h3>
+<p>Create a query to get month to date of total trips in each region, breakdown by date. Please use timeframe from November 2017 until December 2017</p>
+<p><strong>Expected output:</strong> start date (in date format), region name, total trips (in cumulative)</p>
+<p><strong>Code:</strong></p>
+<pre><code class="language-sql">WITH obs AS(
+  SELECT
+    DATE(bt.start_date) AS start_date,
+    EXTRACT(DAY FROM start_date) AS day,
+    EXTRACT(MONTH FROM start_date) AS month,
+    EXTRACT(YEAR FROM start_date) AS year,
+    AS region_name,
+    COUNT(bt.trip_id) AS total_trips,
+  FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_trips` bt
+  LEFT JOIN `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info` si
+    ON bt.start_station_id = si.station_id
+  LEFT JOIN `bigquery-public-data.san_francisco_bikeshare.bikeshare_regions` br
+    ON si.region_id = br.region_id
+  WHERE
+    br.name IS NOT NULL
+    AND EXTRACT(MONTH FROM start_date) IN (11,12)
+    AND EXTRACT(YEAR FROM start_date) = 2017
+  GROUP BY
+    region_name, year, month, day, start_date
+  ORDER BY
+    region_name, year, month, day, start_date)
+SELECT
+  start_date,
+  region_name,
+  SUM(total_trips) OVER(PARTITION BY region_name, month ORDER BY day ASC) `total_trips_cum`
+FROM obs
+ORDER BY
+  region_name, year, month, day, start_date;
+</code></pre>
+<p><strong>Result:</strong> (Top 5 data)</p>
+<figure class="not-prose my-8 bg-surface-container-low rounded-xl p-3"><div class="overflow-hidden rounded-lg bg-white"><img src="images/sql/task5.png" alt="BigQuery result table with columns start_date, region_name and total_trips_cum, five rows" class="mx-auto h-auto max-w-full" loading="lazy" decoding="async"></div></figure>
+<h2 id="advanced-projects">Advanced projects</h2>
+<figure class="not-prose my-8 bg-surface-container-low rounded-xl p-3"><div class="overflow-hidden rounded-lg bg-white"><img src="images/sql/skills-advanced.png" alt="Table of skill sets and skills: Basic SQL, Formatting and Cleaning in SQL, CTE &amp; Window Function" class="mx-auto h-auto max-w-full" loading="lazy" decoding="async"></div></figure>
+<p><strong>Dataset overview:</strong></p>
+<p>For Task 7: <a href="https://console.cloud.google.com/marketplace/product/y-combinator/hacker-news" target="_blank" rel="noopener noreferrer">Hacker News</a>.</p>
+<p>This dataset contains all stories and comments from Hacker News from its launch in 2006 to present. Each story contains a story ID, the author that made the post, when it was written, and the number of points the story received.</p>
+<p><strong>SQL code:</strong></p>
+<p>For Task 6 & 7: <a href="https://console.cloud.google.com/bigquery?sq=966972131473:7389824115bd4bdf851a7cff80cf5ae6" target="_blank" rel="noopener noreferrer">see the code here</a>.</p>
+<p><strong>Task:</strong></p>
+<h3 id="task-6">Task 6</h3>
+<p>Find monthly growth of trips in percentage, ordered by time descendingly. Only for trips from the region that has the highest total number of trips. Please use the start date from 2014 - 2017.</p>
+<p><strong>Expected output:</strong> month, region, growth (%)</p>
+<p><strong>Code:</strong></p>
+<pre><code class="language-sql">WITH all_data AS(
+  SELECT br.region_id AS region_id, br.name AS region_name, bt.trip_id AS trip_id,
+    bt.start_date AS star_date,
+    EXTRACT(YEAR FROM start_date) AS year,
+    EXTRACT(MONTH FROM start_date) AS month,
+    FORMAT_DATE(&quot;%Y-%m&quot;, DATE(start_date)) AS month_formatted
+  FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_trips` bt
+  LEFT JOIN `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info` si
+    ON bt.start_station_id = si.station_id
+  LEFT JOIN `bigquery-public-data.san_francisco_bikeshare.bikeshare_regions` br
+    ON si.region_id = br.region_id
+  WHERE EXTRACT(YEAR FROM start_date) BETWEEN 2014 AND 2017
+  ),
+  number_of_trip_per_region AS(
+  SELECT region_id, region_name, COUNT(trip_id) AS total_trips
+  FROM all_data
+  GROUP BY region_id, region_name
+  ),
+  region_rank AS(
+  SELECT region_id, region_name, total_trips,DENSE_RANK() OVER(ORDER BY total_trips DESC) AS `rank`
+  FROM number_of_trip_per_region
+  ),
+  highest_trip_region AS(
+  SELECT region_id, region_name
+  FROM region_rank
+  WHERE `rank` = 1
+  ),
+  total_trip_by_year_month_region AS(
+  SELECT
+    year,
+    month,
+    month_formatted,
+    all_data.region_name,
+    COUNT(trip_id) AS current_trips
+  FROM all_data
+  INNER JOIN highest_trip_region
+    ON all_data.region_id = highest_trip_region.region_id
+  WHERE all_data.region_name IS NOT NULL
+  GROUP BY all_data.region_name, year, month, month_formatted
+  ORDER BY all_data.region_name, year, month, month_formatted
+  ),
+  current_prev_trips_2014_2015_2016 AS(
+  SELECT
+    *,
+    LAG(current_trips) OVER(ORDER BY month_formatted ASC) AS prev_trips,
+  FROM total_trip_by_year_month_region
+  WHERE region_name IS NOT NULL AND year IN(2014,2015,2016)
+  GROUP BY region_name, year, month, month_formatted, current_trips
+  ORDER BY region_name, year DESC, month DESC
+  ),
+  current_prev_trips_2017 AS(
+  SELECT
+    *,
+    LAG(current_trips) OVER(PARTITION BY year ORDER BY month ASC) AS prev_trips,
+  FROM total_trip_by_year_month_region
+  WHERE region_name IS NOT NULL AND year = 2017
+  GROUP BY region_name, year, month, month_formatted, current_trips
+  ORDER BY region_name, year, month DESC
+  ),
+  growth_2014_2015_2016 AS(
+  SELECT
+    month_formatted, region_name, current_trips, prev_trips,
+    ROUND(((current_trips-prev_trips)/prev_trips)*100,2) AS growth
+  FROM current_prev_trips_2014_2015_2016
+  GROUP BY region_name, year, month, month_formatted, current_trips, prev_trips
+  ORDER BY region_name, year DESC, month DESC
+  ),
+  growth_2017 AS(
+  SELECT
+    month_formatted, region_name, current_trips, prev_trips,
+    ROUND(((current_trips-prev_trips)/prev_trips)*100,2) AS growth
+  FROM current_prev_trips_2017
+  GROUP BY region_name, year, month, month_formatted, current_trips, prev_trips
+  ORDER BY region_name, year DESC, month DESC
+  )
+  SELECT month_formatted, region_name, growth FROM growth_2014_2015_2016
+  UNION ALL
+  SELECT month_formatted, region_name, growth FROM growth_2017
+ORDER BY month_formatted DESC;
+</code></pre>
+<p><strong>Result:</strong> (Top 5 data)</p>
+<figure class="not-prose my-8 bg-surface-container-low rounded-xl p-3"><div class="overflow-hidden rounded-lg bg-white"><img src="images/sql/task6.png" alt="BigQuery result table with columns month_formatted, region_name and growth, five rows" class="mx-auto h-auto max-w-full" loading="lazy" decoding="async"></div></figure>
+<h3 id="task-7">Task 7</h3>
+<p>Please use table &#8220;stories&#8221; to create monthly retention cohorts (the groups, or cohort, can be defined based upon the data that a user/author started a story) and then how many of them (%) coming back for the following months in 2014. After analysing the retention cohort, is there any interesting insight that we can get?</p>
+<p>(Notes: initial start date can be defined using first story start date from each author in table stories)</p>
+<p><strong>Expected output:</strong> first post month, active post month, number of users</p>
+<p><strong>Code:</strong></p>
+<pre><code class="language-sql">WITH cohort_items AS(
+  SELECT
+    `by` AS user_id,
+    MIN(DATE(DATE_TRUNC(time_ts,MONTH))) AS cohort_month,
+  FROM `bigquery-public-data.hacker_news.stories`
+  GROUP BY 1
+),
+user_activities AS(
+  SELECT
+    act.`by` AS user_id,
+    DATE_DIFF(
+      DATE(DATE_TRUNC(time_ts,MONTH)),
+      cohort.cohort_month,
+      MONTH
+    ) AS month_number,
+  FROM `bigquery-public-data.hacker_news.stories` act
+  LEFT JOIN cohort_items cohort ON act.`by` = cohort.user_id
+  WHERE EXTRACT(YEAR FROM cohort.cohort_month) = 2014 AND EXTRACT (YEAR FROM act.time_ts) = 2014
+  GROUP BY 1,2
+),
+cohort_size AS(
+  SELECT
+    cohort_month,
+    COUNT(*) AS num_users
+  FROM cohort_items
+  GROUP BY 1
+  ORDER BY 1
+),
+retention_table AS(
+  SELECT
+    c.cohort_month,
+    a.month_number,
+    COUNT(*) AS num_users
+  FROM user_activities a
+  LEFT JOIN cohort_items c ON a.user_id = c.user_id
+  GROUP BY 1,2
+)
+SELECT
+  FORMAT_DATE(&quot;%Y-%m&quot;, DATE(b.cohort_month)) as cohort_month,
+  s.num_users as total_users,
+  b.month_number,
+  b.num_users as active_users_in_a_month,
+  CAST(b.num_users AS decimal)/s.num_users AS percentage
+FROM retention_table b
+LEFT JOIN cohort_size  s ON b.cohort_month = s.cohort_month
+WHERE b.cohort_month IS NOT NULL ORDER BY 1,3;
+</code></pre>
+<p><strong>Result:</strong> (Top 5 data)</p>
+<figure class="not-prose my-8 bg-surface-container-low rounded-xl p-3"><div class="overflow-hidden rounded-lg bg-white"><img src="images/sql/task7.png" alt="BigQuery result table with columns cohort_month, total_users, month_number, active_users_in_a_month and percentage, five rows" class="mx-auto h-auto max-w-full" loading="lazy" decoding="async"></div></figure>
+<p><strong>Result:</strong> (Cohort)</p>
+<figure class="not-prose my-8 bg-surface-container-low rounded-xl p-3"><div class="overflow-hidden rounded-lg bg-white"><img src="images/sql/task7-cohort.png" alt="Cohort table of retention percentages by cohort month (rows) and month number (columns), shaded from green to red" class="mx-auto h-auto max-w-full" loading="lazy" decoding="async"></div></figure>
+<p>In the cohort table, we can see that around 85.5% of users have not posted again in the second month. And from 14.5% of users who are still posting in the second month, only 10.4% are still posting in the third month or there is a 4.1% decrease in users posting in the third month. The decline in the first two months was the largest compared to the decrease in users who were still actively posting in the following months.</p>
+<p>To find out the causes and how to increase the percentage of user retention, we need to do a deeper analysis.</p>
+</div>
+<a href="tableau_assignment.html" class="mt-16 block rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md p-6 md:p-8 transition-all">
+<span class="font-label-code text-label-code text-primary uppercase font-semibold">Next case study</span>
+<span class="mt-2 block font-headline-md text-headline-md text-on-surface">RevoU - Tableau and Google Data Studio Assignment →</span>
+<span class="mt-2 block max-w-prose font-body-sm text-body-sm text-tertiary">This assignment is the application of the skills that have been learned in the Data Visualization class. We were given a data set and instructions to follow. These assignments require Tableau and Google Data Studio skills from basic to advanced levels such as creating a hierarchy, calculated field, and interactive map.</span>
+</a>
+</article>
+</main>
+<footer class="w-full bg-surface-container-low mt-auto">
+<div class="max-w-[1200px] mx-auto px-gutter py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">© 2026 Adharul Imron</span>
+<div class="flex flex-wrap justify-center gap-x-5 gap-y-2 font-body-sm text-body-sm"><a class="text-tertiary hover:text-primary" href="https://www.adharul.my.id" target="_blank" rel="noopener noreferrer">adharul.my.id</a><a class="text-tertiary hover:text-primary" href="https://github.com/i-adharul" target="_blank" rel="noopener noreferrer">github.com/i-adharul</a><a class="text-tertiary hover:text-primary" href="https://www.linkedin.com/in/adharul-imron" target="_blank" rel="noopener noreferrer">linkedin.com/in/adharul-imron</a></div>
+</div>
+</footer>
+</body>
+</html>
