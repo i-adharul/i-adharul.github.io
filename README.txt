@@ -26,57 +26,33 @@ I now work as a developer, so my software projects live in a separate place: see
 | Spreadsheet and Statistics, including an A/B test with a z-test | Google Sheets |
 | BBCA stock price candlestick chart | Google Finance, Google Sheets, Tableau Public |
 
-## Tech stack
+## How it is built
 
-- [Astro](https://astro.build) with MDX for content, static output
-- Tailwind CSS 4 and the Inter variable font
-- Light and dark theme, responsive layout
-- Sitemap generated at build time, plus an Open Graph image for link previews
-- Deployed to GitHub Pages with GitHub Actions on every push to `main`
+Plain static HTML in `docs/`, with no build step:
+
+- `docs/index.html` (home) and one `docs/<slug>.html` per case study, so the URLs stay the same as before (`/bbca.html`, `/sql_assignment.html`, ...)
+- Tailwind CSS from the Play CDN with the same design tokens as [adharul.my.id](https://www.adharul.my.id) (`docs/assets/tailwind-config.js`), plus a few rules for the case-study text (`docs/assets/site.css`)
+- Images in `docs/images/`, a hand-kept sitemap, `robots.txt`, a 404 page, and an Open Graph image
+- GitHub Pages serves the `docs/` folder of the `main` branch
+
+To change a page, edit its HTML file. To preview locally:
+
+```bash
+cd docs
+python3 -m http.server 8000   # http://localhost:8000
+```
 
 ## Project structure
 
 ```
-src/
-  content/case-studies/   one MDX file per case study (file name = URL slug)
-  components/             Astro components (cards, TOC, figures, theme toggle)
-  data/home.ts            hero, skills and contact text
-  layouts/                page layouts
-  pages/                  home, case-study route, 404
-  site.ts                 site-wide facts (name, links, contact)
-legacy/                   the original 2022 HTML pages, kept as the content reference
-design/                   design mockups and the design notes
-scripts/parity.mjs        checks the new pages against the legacy text
-.github/workflows/        GitHub Pages deployment
+docs/      the published site (HTML, images, styles, sitemap)
+design/    design mockups and notes, not published
 ```
-
-The home page cards, the "next case study" links and the numbering all come from the front matter of the MDX files, so adding a case study means adding one file.
-
-## Run locally
-
-Requires Node.js 22 (the version used in CI).
-
-```bash
-npm ci
-npm run dev        # dev server at http://localhost:4321
-npm run build      # static site into dist/
-npm run preview    # serve the built site
-```
-
-### Content parity check
-
-The site started in 2022 as plain HTML (`legacy/`). When I rebuilt it with Astro, the goal was to change the design and not the words. After a build, this script compares every page with its legacy version, ignoring only a small list of UI labels and approved typo fixes:
-
-```bash
-npm run build && npm run parity
-```
-
-It exits with code 1 if any sentence is added, missing or reordered.
 
 ## History and credits
 
 - The first version (May 2022) was built on the [Editorial](https://html5up.net/editorial) template by [HTML5 UP](https://html5up.net), released under [Creative Commons Attribution 3.0](https://creativecommons.org/licenses/by/3.0/) (see `LICENSE.txt`).
-- The current Astro version is a redesign with the same content.
+- In 2026 it was rebuilt with Astro, and then turned into plain static HTML with the same content. Both earlier versions are in the git history.
 
 ## Contact
 
